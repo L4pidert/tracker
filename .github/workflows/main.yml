@@ -26,16 +26,14 @@ jobs:
       - name: Set up Gradle (с кэшем)
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Verify WiX (предустановлен на windows-latest, нужен jpackage для MSI/EXE)
-        run: |
-          candle.exe -? | Select-Object -First 1
-          light.exe -? | Select-Object -First 1
-
       - name: Run tests
         run: ./gradlew :app:desktopTest
 
       - name: Build MSI installer
         run: ./gradlew :app:packageMsi
+        env:
+          # Страховка от проблем с кодировкой при упаковке (cp1252 на раннере)
+          JAVA_TOOL_OPTIONS: "-Dfile.encoding=UTF-8"
 
       - name: Upload jpackage logs (если сборка упала)
         if: failure()
