@@ -51,7 +51,7 @@ compose.desktop {
             targetFormats(TargetFormat.Msi, TargetFormat.Exe)
             packageName = "DiaryTasks"
             packageVersion = "1.0.0"
-            description = "Дневник и трекер задач с шифрованием"
+            description = "Encrypted diary and task tracker"
             vendor = "DiaryTasks"
 
             windows {
