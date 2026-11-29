@@ -53,7 +53,7 @@ compose.desktop {
             // jdk.crypto.ec — TLS для будущей синхронизации (Яндекс Диск)
             modules("java.sql", "jdk.crypto.ec")
             packageName = "DiaryTasks"
-            packageVersion = "1.0.1"
+            packageVersion = "1.0.2"
             // Важно: только ASCII. jpackage пишет конфиг WiX в системной кодировке
             // Windows (cp1252 на CI), кириллица роняет packageMsi с "Input length = 1"
             description = "Encrypted diary and task tracker"
@@ -61,6 +61,9 @@ compose.desktop {
 
             windows {
                 menuGroup = "DiaryTasks"
+                // ВРЕМЕННО для диагностики: exe можно запустить из cmd и увидеть ошибку.
+                // После отладки вернуть false.
+                console = true
                 // Стабильный UUID нужен, чтобы новые версии корректно обновляли старые (MSI)
                 upgradeUuid = "7c3b5a1e-9f2d-4e8a-b6c1-3d5f7a9e2b4c"
                 iconFile.set(rootProject.file("icons/app-icon.ico"))
