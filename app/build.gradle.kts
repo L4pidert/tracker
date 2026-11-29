@@ -53,7 +53,6 @@ compose.desktop {
             packageVersion = "1.0.0"
             description = "Дневник и трекер задач с шифрованием"
             vendor = "DiaryTasks"
-            licenseFile.set(rootProject.file("LICENSE"))
 
             windows {
                 menuGroup = "DiaryTasks"
