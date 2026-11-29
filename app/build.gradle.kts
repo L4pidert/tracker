@@ -49,8 +49,13 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Msi, TargetFormat.Exe)
+            // java.sql — SQLite-драйвер (DriverManager);
+            // jdk.crypto.ec — TLS для будущей синхронизации (Яндекс Диск)
+            modules("java.sql", "jdk.crypto.ec")
             packageName = "DiaryTasks"
-            packageVersion = "1.0.0"
+            packageVersion = "1.0.1"
+            // Важно: только ASCII. jpackage пишет конфиг WiX в системной кодировке
+            // Windows (cp1252 на CI), кириллица роняет packageMsi с "Input length = 1"
             description = "Encrypted diary and task tracker"
             vendor = "DiaryTasks"
 
